@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: smart-merchant-hub
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: NETLIFY_CUSTOMER_URL
+        value: https://courageous-salamander-a4f02e.netlify.app

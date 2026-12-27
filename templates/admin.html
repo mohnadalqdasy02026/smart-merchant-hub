@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة صاحب المحل | Smart Merchant Hub</title>
+<style>
+:root{--navy:#10283f;--navy2:#17465a;--gold:#c49a52;--ink:#182b3b;--muted:#768593;--paper:#f3f6f8;--line:#e3e9ed;--ok:#1f7a4a;--bad:#b23b3b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#e9eff2,#f6f8f9);color:var(--ink);min-height:100vh}
+.top{background:linear-gradient(120deg,#0e2438,#17465a);color:#fff;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 8px 24px #102b4622}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:#f0d49b;font-weight:800;font-size:19px;background:#ffffff12}
+.brand h1{margin:0;font-size:19px}
+.brand small{display:block;color:#d7c091;font-size:11px;margin-top:3px;letter-spacing:1px}
+.top a{color:#f0d49b;text-decoration:none;font-size:12px;border:1px solid #c9a66d66;padding:8px 13px;border-radius:10px}
+.wrap{max-width:1080px;margin:24px auto;padding:0 18px 50px}
+.grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 26px #18384d0c}
+.card h2{margin:0 0 6px;font-size:16px;color:#14334a}
+.card .sub{font-size:12px;color:var(--muted);margin:0 0 16px;line-height:1.7}
+label{display:block;font-size:12px;font-weight:700;color:#415666;margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid #d8e2e7;border-radius:10px;padding:10px 11px;font-family:inherit;font-size:13px;background:#fbfcfd;color:var(--ink)}
+input:focus,select:focus{outline:0;border-color:#1c5968;box-shadow:0 0 0 3px #1c59681a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;background:linear-gradient(145deg,#1c5968,#12364f);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.gold{background:linear-gradient(145deg,#d5ad66,#b88c46);color:#1b2a35}
+.btn.soft{background:#eef4f1;color:#1b5a3c;border:1px solid #d4e6dc}
+.btn.sm{padding:6px 9px;font-size:11px;border-radius:8px}
+.btn.danger{background:#fdf0f0;color:var(--bad);border:1px solid #f0d3d3}
+.btn:active{transform:translateY(1px)}
+.spacer{height:10px}
+.msg{padding:10px 14px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:14px}
+.msg.ok{background:#eaf6ef;color:var(--ok);border:1px solid #cfe8da}
+.msg.err{background:#fdf0f0;color:var(--bad);border:1px solid #f0d3d3}
+.shop-switch{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.shop-switch select{flex:1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th{color:#5d7080;font-size:11px;background:#f8fafb}
+.badge{display:inline-block;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:700}
+.badge.on{background:#e7f6ed;color:var(--ok)}
+.badge.off{background:#f2f3f5;color:#8b969e}
+.wname{font-weight:800;color:#1c3548}
+.wnum{direction:ltr;font-weight:700;color:#2c4b5e;font-size:13px}
+.mini{display:flex;gap:4px;flex-wrap:wrap}
+details summary{cursor:pointer;font-size:12px;font-weight:700;color:#1c5968;margin-top:8px}
+.loginbox{max-width:400px;margin:90px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 14px 40px #102b4620;text-align:center}
+.loginbox .mark{width:62px;height:62px;margin:0 auto 14px;border:1px solid var(--gold);border-radius:18px;display:grid;place-items:center;color:#b88c46;font-size:26px;font-weight:800;background:#fbf6ec}
+.loginbox h2{margin:0 0 6px;font-size:20px}
+.loginbox p{color:var(--muted);font-size:12px;margin:0 0 18px}
+.hint{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
+code{direction:ltr;display:inline-block;background:#f1f5f7;padding:2px 6px;border-radius:6px;font-size:11px;color:#17465a}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">
+    <div class="mark">مـ</div>
+    <div><h1>لوحة إدارة المحافظ</h1><small>SMART MERCHANT HUB</small></div>
+  </div>
+  {% if mode == "dashboard" %}<a href="/admin/logout">تسجيل الخروج</a>{% endif %}
+</div>
+
+{% if mode == "login" %}
+<div class="loginbox">
+  <div class="mark">مـ</div>
+  <h2>دخول صاحب المحل</h2>
+  <p>أضف محافظك الإلكترونية وعدّل أرقامها؛ تنعكس التغييرات فوراً على صفحة العميل.</p>
+  {% if error %}<div class="msg err">{{ error }}</div>{% endif %}
+  <form method="post">
+    <label>كلمة المرور</label>
+    <input type="password" name="password" autofocus required placeholder="أدخل كلمة المرور">
+    <div class="spacer"></div>
+    <button class="btn" type="submit" style="width:100%">دخول</button>
+  </form>
+</div>
+{% else %}
+
+<div class="wrap">
+  {% if msg %}<div class="msg ok">{{ msg }}</div>{% endif %}
+  <div class="grid">
+    <!-- العمود الأول: المحلات -->
+    <div>
+      <div class="card">
+        <h2>المحلات</h2>
+        <p class="sub">اختر محلاً أو أنشئ محلاً جديداً؛ لكل محل رابط وQR خاص بعملائه.</p>
+        {% if merchants|length > 1 %}
+        <form method="get" action="/admin/dashboard" class="shop-switch">
+          <select name="merchant_id" onchange="this.form.submit()">
+            {% for m in merchants %}
+              <option value="{{ m.id }}" {% if current and m.id == current.id %}selected{% endif %}>{{ m.name }} ({{ m.slug }})</option>
+            {% endfor %}
+          </select>
+        </form>
+        {% endif %}
+
+        <form method="post">
+          <input type="hidden" name="action" value="save_merchant">
+          {% if current %}<input type="hidden" name="id" value="{{ current.id }}">{% endif %}
+          <label>اسم المحل</label>
+          <input name="name" required value="{{ current.name if current else '' }}" placeholder="مثال: بقالة المصعبي للمواد الغذائية">
+          <div class="row">
+            <div><label>الرابط المختصر (slug)</label>
+              <input name="slug" value="{{ current.slug if current else '' }}" placeholder="al-musabi" dir="ltr"></div>
+            <div><label>الاسم اللاتيني</label>
+              <input name="latin" value="{{ current.latin if current else '' }}" placeholder="AL-MUSABI GROCERY"></div>
+          </div>
+          <div class="row">
+            <div><label>واتساب (رقم دولي)</label>
+              <input name="whatsapp" value="{{ current.whatsapp if current else '' }}" placeholder="9677XXXXXXXX" dir="ltr"></div>
+            <div><label>الهاتف</label>
+              <input name="phone" value="{{ current.phone if current else '' }}" placeholder="+9677XXXXXXXX" dir="ltr"></div>
+          </div>
+          <label>رابط الموقع على الخريطة</label>
+          <input name="location_url" value="{{ current.location_url if current else '' }}" placeholder="https://maps.google.com/..." dir="ltr">
+          <label>رابط التقييم (اختياري)</label>
+          <input name="rating_url" value="{{ current.rating_url if current else '' }}" placeholder="https://..." dir="ltr">
+          <div class="spacer"></div>
+          <button class="btn" type="submit" style="width:100%">حفظ بيانات المحل</button>
+        </form>
+        {% if merchants|length > 1 and current %}
+        <form method="post" onsubmit="return confirm('حذف هذا المحل وكل محافظه؟')" style="margin-top:10px">
+          <input type="hidden" name="action" value="delete_merchant">
+          <input type="hidden" name="id" value="{{ current.id }}">
+          <button class="btn danger sm" type="submit" style="width:100%">حذف المحل الحالي</button>
+        </form>
+        {% endif %}
+      </div>
+
+      {% if current %}
+      <div class="card" style="margin-top:18px">
+        <h2>رابط وQR صفحة العميل</h2>
+        <p class="sub">اربط الـ API تلقائياً في الرابط، وحمّل QR ليُرفع في المحل.</p>
+        {% set cust_url = netlify_url ~ '/?m=' ~ current.slug %}
+        {% set api_url = api_url ~ '/api/public/merchants/' ~ current.slug %}
+        <label>رابط صفحة العميل</label>
+        <input id="custUrl" value="{{ cust_url }}" dir="ltr" readonly onclick="this.select()">
+        <label>رابط الـ API لهذا المحل</label>
+        <input id="apiUrl" value="{{ api_url }}" dir="ltr" readonly onclick="this.select()">
+        <div class="actions">
+          <button class="btn soft sm" type="button" onclick="copyVal('custUrl', this)">نسخ رابط العميل</button>
+          <a class="btn sm" href="/api/public/merchants/{{ current.slug }}/qr" download>تحميل QR</a>
+          <a class="btn gold sm" href="{{ cust_url }}" target="_blank" rel="noopener">معاينة الصفحة</a>
+        </div>
+        <details>
+          <summary>طريقة تثبيت الـ API في صفحة Netlify مرة واحدة</summary>
+          <p class="hint">افتح رابط صفحة العميل ثم في وحدة التحكم (F12) نفّذ:<br>
+          <code>localStorage.setItem("smarthub_api", "{{ api_url.split('/api/')[0] }}")</code><br>
+          بعدها أي رابط <code>?m={{ current.slug }}</code> يجلب بياناتك مباشرة من قاعدة البيانات.</p>
+        </details>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- العمود الثاني: المحافظ -->
+    <div>
+      {% if current %}
+      <div class="card">
+        <h2>محافظ {{ current.name }}</h2>
+        <p class="sub">الأرقام المفعّلة تظهر فوراً للعميل عند مسح الكود. الترتيب هنا هو نفسه ترتيب العرض.</p>
+        <table>
+          <thead><tr><th>المحفظة</th><th>الرقم</th><th>فتح التطبيق</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody>
+          {% for w in wallets %}
+          <tr>
+            <td><div class="wname">{{ w.name }}</div><div class="hint">{{ w.hint }}</div></td>
+            <td><div class="wnum">{{ w.account_number }}</div></td>
+            <td><span class="hint" dir="ltr" style="font-size:10px">{{ w.package_name or w.deep_link or 'نسخ فقط' }}</span></td>
+            <td><span class="badge {{ 'on' if w.is_active else 'off' }}">{{ 'مفعّلة' if w.is_active else 'مخفية' }}</span></td>
+            <td>
+              <div class="mini">
+                <form method="post"><input type="hidden" name="action" value="toggle_wallet"><input type="hidden" name="id" value="{{ w.id }}"><button class="btn soft sm" type="submit">تفعيل/إخفاء</button></form>
+                <form method="post"><input type="hidden" name="action" value="move_wallet"><input type="hidden" name="id" value="{{ w.id }}"><input type="hidden" name="direction" value="-1"><button class="btn soft sm" type="submit" title="أعلى">▲</button></form>
+                <form method="post"><input type="hidden" name="action" value="move_wallet"><input type="hidden" name="id" value="{{ w.id }}"><input type="hidden" name="direction" value="1"><button class="btn soft sm" type="submit" title="أسفل">▼</button></form>
+                <form method="post" onsubmit="return confirm('حذف المحفظة؟')"><input type="hidden" name="action" value="delete_wallet"><input type="hidden" name="id" value="{{ w.id }}"><button class="btn danger sm" type="submit">حذف</button></form>
+              </div>
+              <details>
+                <summary>تعديل البيانات</summary>
+                <form method="post" style="margin-top:8px">
+                  <input type="hidden" name="action" value="update_wallet"><input type="hidden" name="id" value="{{ w.id }}">
+                  <div class="row"><div><label>الاسم</label><input name="name" value="{{ w.name }}" required></div><div><label>رقم المحفظة</label><input name="account_number" value="{{ w.account_number }}" required dir="ltr"></div></div>
+                  <div class="row"><div><label>اسم حزمة أندرويد</label><input name="package_name" value="{{ w.package_name }}" dir="ltr"></div><div><label>رابط مخصص / deep_link</label><input name="deep_link" value="{{ w.deep_link }}" dir="ltr"></div></div>
+                  <div class="row"><div><label>مخطط iOS</label><input name="ios_scheme" value="{{ w.ios_scheme }}" dir="ltr"></div><div><label>اللون</label><input name="color" value="{{ w.color }}" dir="ltr"></div></div>
+                  <div class="row"><div><label>الرمز</label><input name="mark" value="{{ w.mark }}"></div><div><label>وصف قصير</label><input name="hint" value="{{ w.hint }}"></div></div>
+                  <label>رابط الشعار (اختياري)</label><input name="logo_url" value="{{ w.logo_url }}" dir="ltr">
+                  <label style="display:flex;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" name="is_active" style="width:auto" {{ 'checked' if w.is_active else '' }}> مفعّلة للعميل</label>
+                  <div class="spacer"></div><button class="btn sm" type="submit">حفظ التعديل</button>
+                </form>
+              </details>
+            </td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2>إضافة محفظة جديدة</h2>
+        <p class="sub">اختر محفظة جاهزة لتعبئة اسم الحزمة تلقائياً، أو أدخل بيانات محفظة مخصصة.</p>
+        <form method="post">
+          <input type="hidden" name="action" value="add_wallet">
+          <input type="hidden" name="merchant_id" value="{{ current.id }}">
+          <label>قالب جاهز (يملأ الحقول تلقائياً)</label>
+          <select id="preset"><option value="">— اختر محفظة —</option>
+            {% for p in presets %}<option value="{{ loop.index0 }}">{{ p.name }}</option>{% endfor %}
+          </select>
+          <div class="row">
+            <div><label>اسم المحفظة</label><input name="name" id="f_name" required placeholder="محفظة جيب"></div>
+            <div><label>رقم المحفظة / كود الاستلام</label><input name="account_number" id="f_num" required dir="ltr" placeholder="547609"></div>
+          </div>
+          <div class="row">
+            <div><label>اسم حزمة أندرويد</label><input name="package_name" id="f_pkg" dir="ltr" placeholder="com.ahd.jaib"></div>
+            <div><label>وصف قصير</label><input name="hint" id="f_hint" placeholder="سريعة وآمنة"></div>
+          </div>
+          <div class="row">
+            <div><label>اللون</label><input name="color" id="f_color" value="#174078" dir="ltr"></div>
+            <div><label>الرمز (حرف أو إشارة)</label><input name="mark" id="f_mark" placeholder="J"></div>
+          </div>
+          <label>رابط مخصص deep_link (أولوية أعلى من الحزمة)</label>
+          <input name="deep_link" dir="ltr" placeholder="jaib://...">
+          <label>مخطط iOS</label>
+          <input name="ios_scheme" dir="ltr" placeholder="jaib://">
+          <label>رابط الشعار (اختياري)</label>
+          <input name="logo_url" dir="ltr" placeholder="https://...">
+          <label style="display:flex;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" name="is_active" style="width:auto" checked> تفعيل فوراً للعميل</label>
+          <div class="spacer"></div>
+          <button class="btn gold" type="submit" style="width:100%">إضافة المحفظة</button>
+        </form>
+      </div>
+      {% else %}
+      <div class="card"><h2>ابدأ بإنشاء محل</h2><p class="sub">أدخل اسم المحل في النموذج على اليسار ثم احفظ.</p></div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+const PRESETS = {{ presets|tojson }};
+document.getElementById("preset")?.addEventListener("change", e => {
+  const p = PRESETS[e.target.value];
+  if(!p) return;
+  document.getElementById("f_name").value = p.name;
+  document.getElementById("f_pkg").value = p.package_name;
+  document.getElementById("f_color").value = p.color;
+  document.getElementById("f_mark").value = p.mark;
+});
+function copyVal(id, btn){
+  const el = document.getElementById(id); el.select();
+  try{ document.execCommand("copy"); btn.textContent = "تم النسخ ✓"; setTimeout(()=>btn.textContent="نسخ رابط العميل",1800); }catch(e){}
+}
+</script>
+{% endif %}
+</body>
+</html>
