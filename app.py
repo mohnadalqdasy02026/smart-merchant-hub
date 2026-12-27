@@ -161,7 +161,7 @@ def login_required(fn):
 @app.route("/")
 def index():
     return jsonify({
-        "service": "Smart Merchant Hub API",
+        "service": "نُقطة | Nuqta Merchant API",
         "status": "ok",
         "admin": "/admin",
         "public_api": "/api/public/merchants/<slug>",

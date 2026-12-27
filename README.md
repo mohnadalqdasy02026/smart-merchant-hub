@@ -1,4 +1,5 @@
-# Smart Merchant Hub — Backend + Admin + Public API
+# نُقطة (NUQTA) — منصة الدفع الموحّد للمحلات
+Backend + Admin + Public API
 
 لوحة إدارة لصاحب المحل + API عام تستهلكه صفحة العميل المنشورة على Netlify.
 
