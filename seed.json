@@ -1,0 +1,21 @@
+{
+  "merchant": {
+    "slug": "shatt-al-arab",
+    "name": "كافتيريا شط العرب",
+    "latin": "SHATT AL-ARAB CAFETERIA",
+    "whatsapp": "",
+    "phone": "",
+    "location_url": "",
+    "rating_url": ""
+  },
+  "wallets": [
+    {"name": "محفظة جيب", "account_number": "547609", "package_name": "com.ahd.jaib", "color": "#0876ed", "mark": "J", "hint": "سريعة وآمنة"},
+    {"name": "محفظة جوالي", "account_number": "138168", "package_name": "com.ama.wecashmobileapp", "color": "#18b957", "mark": "↗", "hint": "دفع وتحويل بسهولة"},
+    {"name": "محفظة الكريمي", "account_number": "15318", "package_name": "com.KuraimiBank", "color": "#f5c400", "mark": "K", "hint": "خدمات مالية إلكترونية"},
+    {"name": "موبايل موني", "account_number": "985278", "package_name": "", "color": "#2b5fb3", "mark": "M", "hint": "تحويلات إلكترونية"},
+    {"name": "محفظة فلوسك", "account_number": "778387", "package_name": "", "color": "#078b91", "mark": "◈", "hint": "محفظتك الرقمية"},
+    {"name": "محفظتي", "account_number": "886689", "package_name": "", "color": "#6c4ab6", "mark": "م", "hint": "محفظة إلكترونية"},
+    {"name": "محفظة ون كاش", "account_number": "154161", "package_name": "", "color": "#e33b35", "mark": "1", "hint": "تحويلات إلكترونية"},
+    {"name": "بنكي", "account_number": "640299", "package_name": "", "color": "#1b6b4a", "mark": "ب", "hint": "دفع عبر بنكي"}
+  ]
+}

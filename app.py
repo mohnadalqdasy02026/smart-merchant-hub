@@ -57,6 +57,15 @@ def db():
     return conn
 
 
+def load_seed():
+    path = os.environ.get("SEED_FILE", os.path.join(BASE_DIR, "seed.json"))
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
 def init_db():
     with db() as conn:
         conn.executescript("""
@@ -90,19 +99,37 @@ def init_db():
         """)
         count = conn.execute("SELECT COUNT(*) FROM merchants").fetchone()[0]
         if count == 0:
+            seed = load_seed()
+            m = (seed or {}).get("merchant", {})
+            slug = m.get("slug") or "shatt-al-arab"
             cur = conn.execute(
-                """INSERT INTO merchants (slug, name, latin)
-                   VALUES (?, ?, ?)""",
-                ("al-musabi", "بقالة المصعبي للمواد الغذائية", "AL-MUS'ABI GROCERY · HADDAH"),
+                """INSERT INTO merchants (slug, name, latin, whatsapp, phone, location_url, rating_url)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                (slug, m.get("name") or "كافتيريا شط العرب", m.get("latin") or "",
+                 m.get("whatsapp") or "", m.get("phone") or "",
+                 m.get("location_url") or "", m.get("rating_url") or ""),
             )
             mid = cur.lastrowid
-            for i, (name, num, pkg, color, mark, hint) in enumerate(SEED_WALLETS):
-                conn.execute(
-                    """INSERT INTO wallets (merchant_id, name, account_number, package_name,
-                       color, mark, hint, is_active, sort_order)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)""",
-                    (mid, name, num, pkg, color, mark, hint, i),
-                )
+            wallets = (seed or {}).get("wallets")
+            if wallets:
+                for i, w in enumerate(wallets):
+                    conn.execute(
+                        """INSERT INTO wallets (merchant_id, name, account_number, package_name,
+                           deep_link, ios_scheme, color, mark, logo_url, hint, is_active, sort_order)
+                           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)""",
+                        (mid, w.get("name", ""), str(w.get("account_number", "")),
+                         w.get("package_name", ""), w.get("deep_link", ""), w.get("ios_scheme", ""),
+                         w.get("color", "#a3742b"), w.get("mark", ""), w.get("logo_url", ""),
+                         w.get("hint", ""), i),
+                    )
+            else:
+                for i, (name, num, pkg, color, mark, hint) in enumerate(SEED_WALLETS):
+                    conn.execute(
+                        """INSERT INTO wallets (merchant_id, name, account_number, package_name,
+                           color, mark, hint, is_active, sort_order)
+                           VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)""",
+                        (mid, name, num, pkg, color, mark, hint, i),
+                    )
 
 
 init_db()
