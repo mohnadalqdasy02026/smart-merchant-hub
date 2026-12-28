@@ -17,7 +17,7 @@ from flask import (
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("DB_PATH", os.path.join(BASE_DIR, "data.db"))
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Musabi@2026")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "alarp@123#")
 SECRET_KEY = os.environ.get("SECRET_KEY", secrets.token_hex(32))
 NETLIFY_CUSTOMER_URL = os.environ.get(
     "NETLIFY_CUSTOMER_URL", "https://courageous-salamander-a4f02e.netlify.app"

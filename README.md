@@ -9,7 +9,7 @@ pip install -r requirements.txt
 python app.py
 ```
 - لوحة الإدارة: `http://localhost:5000/admin`
-- كلمة المرور الافتراضية: `Musabi@2026` (تُغيّر عبر `ADMIN_PASSWORD`)
+- كلمة المرور الافتراضية: `alarp@123#` (تُغيّر عبر `ADMIN_PASSWORD`)
 - API عام: `http://localhost:5000/api/public/merchants/al-musabi`
 
 ## النشر على Render

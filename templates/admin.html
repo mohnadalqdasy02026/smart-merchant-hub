@@ -6,103 +6,98 @@
 <title>نُقطة | لوحة صاحب المحل</title>
 <style>
 :root{
-  --ink:#0e1917;--ink2:#152a25;--paper:#f6f3ec;--surface:#fff;--line:#e4dfd4;
-  --muted:#7b837c;--emerald:#0f5c46;--emerald-deep:#0a4435;--brass:#c68e44;
-  --bad:#b23b3b;--r:16px;
+  --red:#6b121e;--red-deep:#440a12;--red-soft:#8f2130;
+  --gold:#d4a24c;--gold-light:#f0d396;--gold-deep:#a3742b;
+  --ivory:#faf6ec;--paper:#f4ecdc;--surface:#fffdf8;
+  --line:#e7dcc6;--muted:#8b7668;--ink:#231614;--bad:#a62632;--r:16px;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
 
-/* Top bar */
-.topbar{background:var(--ink);color:#fff;border-bottom:2px solid var(--brass);padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.topbar{background:linear-gradient(120deg,#440a12,#741824);color:#fff;border-bottom:3px solid var(--gold);padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .brandlock{display:flex;align-items:center;gap:11px}
-.seal{width:38px;height:38px;color:#dfb97c;flex:none}
-.brand-name{font-size:18px;font-weight:800;line-height:1}
-.brand-latin{display:block;font-size:9px;letter-spacing:2.4px;color:#c8a66f;margin-top:4px;font-weight:700}
-.topbar-meta{display:flex;align-items:center;gap:14px;font-size:11px;color:#a9c0b6}
-.topbar a{color:#e8c994;text-decoration:none;border:1px solid #c68e4455;padding:7px 12px;border-radius:9px;font-size:11px;font-weight:700}
-.topbar a:hover{background:#ffffff0d}
+.seal{width:38px;height:38px;color:var(--gold-light);flex:none}
+.brand-name{font-size:18px;font-weight:800;line-height:1;color:#fff8ea}
+.brand-latin{display:block;font-size:9px;letter-spacing:2.4px;color:var(--gold-light);margin-top:4px;font-weight:700}
+.topbar-meta{display:flex;align-items:center;gap:14px;font-size:11px;color:#f1d9c6}
+.topbar a{color:var(--gold-light);text-decoration:none;border:1px solid #d4a24c66;padding:7px 12px;border-radius:9px;font-size:11px;font-weight:800}
+.topbar a:hover{background:#ffffff12}
 
-/* Layout */
 .wrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
 .headline{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 2px 20px}
-.headline h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.3px}
+.headline h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.3px;color:var(--red-deep)}
 .headline p{margin:6px 0 0;font-size:12px;color:var(--muted)}
 .stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
 @media(max-width:720px){.stat-row{grid-template-columns:1fr}}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 10px #0e191708}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 10px #440a120a}
 .stat .k{font-size:11px;color:var(--muted);font-weight:700}
-.stat .v{font-size:26px;font-weight:800;color:var(--emerald-deep);line-height:1.2;margin-top:4px}
-.stat .ico{width:38px;height:38px;border-radius:11px;background:#eaf2ec;color:var(--emerald);display:grid;place-items:center;font-size:17px;font-weight:800;flex:none}
-.stat .ico.brass{background:#f7efe1;color:#a97834}
+.stat .v{font-size:26px;font-weight:800;color:var(--red);line-height:1.2;margin-top:4px}
+.stat .ico{width:38px;height:38px;border-radius:11px;background:#f7e7d2;color:var(--red);display:grid;place-items:center;font-size:17px;font-weight:800;flex:none;border:1px solid #ead0a5}
+.stat .ico.brass{background:var(--red-deep);color:var(--gold-light);border-color:var(--gold)}
 .grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:920px){.grid{grid-template-columns:1fr}}
 
-/* Cards */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 3px 14px #0e191708}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 3px 14px #440a1208}
 .card + .card{margin-top:18px}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
-.card-head h2{margin:0;font-size:15px;font-weight:800}
-.card-head .tag{font-size:10px;color:var(--emerald);background:#eaf2ec;border:1px solid #d2e4d8;padding:4px 9px;border-radius:99px;font-weight:700;white-space:nowrap}
+.card-head h2{margin:0;font-size:15px;font-weight:800;color:var(--red-deep)}
+.card-head .tag{font-size:10px;color:var(--red);background:#f7e7d2;border:1px solid #ead0a5;padding:4px 9px;border-radius:99px;font-weight:800;white-space:nowrap}
 .sub{font-size:11px;color:var(--muted);margin:-6px 0 14px;line-height:1.7}
-label{display:block;font-size:11px;font-weight:700;color:#47594f;margin:10px 0 5px}
-input,select,textarea{width:100%;border:1px solid #d9d4c8;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:12.5px;background:#fcfbf8;color:var(--ink)}
-input:focus,select:focus{outline:0;border-color:var(--emerald);box-shadow:0 0 0 3px #0f5c4616}
+label{display:block;font-size:11px;font-weight:700;color:#6b4f42;margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid #e0d3bc;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:12.5px;background:#fffcf5;color:var(--ink)}
+input:focus,select:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px #6b121e14}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
-.btn{border:1px solid transparent;border-radius:10px;padding:9px 13px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;background:linear-gradient(155deg,#14664e,#0d4637);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:filter .15s,transform .1s}
-.btn:hover{filter:brightness(1.07)}
+.btn{border:1px solid transparent;border-radius:10px;padding:9px 13px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;background:linear-gradient(155deg,#8c1b2a,#5b0e18);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:filter .15s,transform .1s;box-shadow:inset 0 1px 0 #f0d39644}
+.btn:hover{filter:brightness(1.08)}
 .btn:active{transform:translateY(1px)}
-.btn.gold{background:linear-gradient(155deg,#d5a35c,#b8843c);color:#1b2a24}
-.btn.soft{background:#f1f5f1;color:var(--emerald-deep);border-color:#d8e5dc}
-.btn.danger{background:#fdf1f1;color:var(--bad);border-color:#f0d4d4}
+.btn.gold{background:linear-gradient(155deg,#e0b665,#b88635);color:#2c1a0c;box-shadow:none}
+.btn.soft{background:#f8efe0;color:var(--red-deep);border-color:#e6d0aa;box-shadow:none}
+.btn.danger{background:#fdf0f0;color:var(--bad);border-color:#f0d4d4;box-shadow:none}
 .btn.sm{padding:6px 9px;font-size:10.5px;border-radius:8px}
 .spacer{height:10px}
-.msg{padding:10px 14px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:16px;background:#eaf5ee;color:var(--emerald-deep);border:1px solid #cde5d6}
-.loginbox{max-width:390px;margin:84px auto;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:20px;padding:32px;box-shadow:0 18px 50px #0e191718;text-align:center}
+.msg{padding:10px 14px;border-radius:10px;font-size:12px;font-weight:800;margin-bottom:16px;background:#f7ecda;color:var(--red-deep);border:1px solid #e6cfa8}
+.loginbox{max-width:390px;margin:84px auto;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:20px;padding:32px;box-shadow:0 18px 50px #440a1218;text-align:center}
 .loginbox .seal{width:58px;height:58px;margin:0 auto 14px}
-.loginbox h2{margin:0 0 6px;font-size:21px;font-weight:800}
-.loginbox .latin{font-size:9px;letter-spacing:2.4px;color:#a97834;font-weight:700;margin-bottom:16px}
+.loginbox h2{margin:0 0 6px;font-size:21px;font-weight:800;color:var(--red-deep)}
+.loginbox .latin{font-size:9px;letter-spacing:2.4px;color:var(--gold-deep);font-weight:700;margin-bottom:16px}
 .loginbox p{color:var(--muted);font-size:12px;margin:0 0 18px;line-height:1.8}
-.err{background:#fdf1f1;color:var(--bad);border:1px solid #f0d4d4;padding:9px 12px;border-radius:9px;font-size:12px;margin-bottom:12px}
+.err{background:#fdf0f0;color:var(--bad);border:1px solid #f0d4d4;padding:9px 12px;border-radius:9px;font-size:12px;margin-bottom:12px}
 
-/* Share panel */
 .share-urls{display:grid;gap:8px}
 .copyrow{display:flex;gap:6px}
-.copyrow input{font-size:11px;direction:ltr;background:#f7f6f2}
+.copyrow input{font-size:11px;direction:ltr;background:#faf5ea}
 .copyrow button{flex:none}
 .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-details summary{cursor:pointer;font-size:11px;font-weight:700;color:var(--emerald);margin-top:12px}
-code{direction:ltr;display:inline-block;background:#f1efe8;padding:2px 6px;border-radius:6px;font-size:10.5px;color:var(--emerald-deep);max-width:100%;overflow-wrap:anywhere}
+details summary{cursor:pointer;font-size:11px;font-weight:700;color:var(--red);margin-top:12px}
+code{direction:ltr;display:inline-block;background:#f3e8d4;padding:2px 6px;border-radius:6px;font-size:10.5px;color:var(--red-deep);max-width:100%;overflow-wrap:anywhere}
 .hint{font-size:10.5px;color:var(--muted);line-height:1.8;margin-top:6px}
 
-/* Wallets table */
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}
 table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
 th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
-th{color:#77837b;font-size:10.5px;font-weight:800;background:#faf9f5;white-space:nowrap}
+th{color:#8b7668;font-size:10.5px;font-weight:800;background:#faf4e8;white-space:nowrap}
 tr:last-child td{border-bottom:0}
-tr:hover td{background:#fcfbf8}
+tr:hover td{background:#fffaf0}
 .wcell{display:flex;align-items:center;gap:10px}
-.wdot{width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800}
-.wname{font-weight:800;color:#172923;font-size:12.5px}
-.wnum{direction:ltr;font-weight:800;color:var(--emerald-deep);font-size:13px;font-variant-numeric:tabular-nums}
-.pkg{font-size:10px;direction:ltr;color:#7a857d;display:inline-block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wdot{width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;border:1px solid #00000010}
+.wname{font-weight:800;color:var(--ink);font-size:12.5px}
+.wnum{direction:ltr;font-weight:800;color:var(--red-deep);font-size:13px;font-variant-numeric:tabular-nums}
+.pkg{font-size:10px;direction:ltr;color:#8b7668;display:inline-block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:800}
-.badge.on{background:#e7f4ec;color:var(--emerald)}
-.badge.off{background:#f0efeb;color:#8d948e}
+.badge.on{background:#f7e7d2;color:var(--red)}
+.badge.off{background:#efe9dd;color:#978b7d}
 .mini{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.iconbtn{border:1px solid #ded9cd;background:#fff;color:#3d544a;border-radius:7px;width:26px;height:26px;display:grid;place-items:center;cursor:pointer;font-size:11px;font-weight:800;padding:0}
-.iconbtn:hover{background:#f3f6f3}
-details.inline summary{font-size:10.5px;color:var(--emerald);margin:0}
-.editbox{margin-top:10px;padding:12px;background:#faf9f5;border:1px solid var(--line);border-radius:11px}
+.iconbtn{border:1px solid #e2d5bd;background:#fffdf8;color:#6b3a32;border-radius:7px;width:26px;height:26px;display:grid;place-items:center;cursor:pointer;font-size:11px;font-weight:800;padding:0}
+.iconbtn:hover{background:#f7ebd8}
+details.inline summary{font-size:10.5px;color:var(--red);margin:0}
+.editbox{margin-top:10px;padding:12px;background:#faf4e8;border:1px solid var(--line);border-radius:11px}
 
-/* Preset chips */
 .presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.chip{border:1px solid #ded9cd;background:#fff;border-radius:99px;padding:6px 11px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;color:#3c5148;display:flex;align-items:center;gap:6px}
-.chip:hover,.chip.active{border-color:var(--emerald);background:#eaf3ed;color:var(--emerald-deep)}
+.chip{border:1px solid #e0d3bc;background:#fffdf8;border-radius:99px;padding:6px 11px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;color:#5e4238;display:flex;align-items:center;gap:6px}
+.chip:hover,.chip.active{border-color:var(--red);background:#f7e7d2;color:var(--red-deep)}
 .chip .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.chk{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#3c5148;margin-top:12px}
+.chk{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#5e4238;margin-top:12px}
 .chk input{width:auto}
 </style>
 </head>
@@ -110,12 +105,12 @@ details.inline summary{font-size:10.5px;color:var(--emerald);margin:0}
 <div class="topbar">
   <div class="brandlock">
     <svg class="seal" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-opacity=".45" stroke-width="1"/>
-      <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-opacity=".7" stroke-width="1"/>
+      <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-opacity=".5" stroke-width="1"/>
+      <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-opacity=".8" stroke-width="1"/>
       <circle cx="24" cy="24" r="5" fill="currentColor"/>
       <path d="M24 1v5M24 42v5M1 24h5M42 24h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
     </svg>
-    <div><span class="brand-name">نُقطة</span><span class="brand-latin">NUQTA · MERCHANT CONSOLE</span></div>
+    <div><span class="brand-name">نُقطة</span><span class="brand-latin">NUQTA · شط العرب · MERCHANT CONSOLE</span></div>
   </div>
   <div class="topbar-meta">
     <span>لوحة صاحب المحل</span>
@@ -126,13 +121,13 @@ details.inline summary{font-size:10.5px;color:var(--emerald);margin:0}
 {% if mode == "login" %}
 <div class="loginbox">
   <svg class="seal" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-    <circle cx="24" cy="24" r="21" stroke="#c68e44" stroke-opacity=".5" stroke-width="1"/>
-    <circle cx="24" cy="24" r="14" stroke="#c68e44" stroke-opacity=".8" stroke-width="1"/>
-    <circle cx="24" cy="24" r="5" fill="#c68e44"/>
+    <circle cx="24" cy="24" r="21" stroke="#c68e44" stroke-opacity=".55" stroke-width="1"/>
+    <circle cx="24" cy="24" r="14" stroke="#6b121e" stroke-opacity=".8" stroke-width="1"/>
+    <circle cx="24" cy="24" r="5" fill="#6b121e"/>
     <path d="M24 1v5M24 42v5M1 24h5M42 24h5" stroke="#c68e44" stroke-width="1.4" stroke-linecap="round"/>
   </svg>
   <h2>دخول صاحب المحل</h2>
-  <div class="latin">NUQTA</div>
+  <div class="latin">NUQTA · شط العرب</div>
   <p>أضف محافظك الإلكترونية وعدّل أرقامها؛ تنعكس التغييرات فوراً على صفحة عملائك.</p>
   {% if error %}<div class="err">{{ error }}</div>{% endif %}
   <form method="post">
@@ -168,7 +163,6 @@ details.inline summary{font-size:10.5px;color:var(--emerald);margin:0}
   </div>
 
   <div class="grid">
-    <!-- Sidebar -->
     <div>
       <div class="card">
         <div class="card-head"><h2>بيانات المحل</h2><span class="tag">الهوية</span></div>
@@ -219,7 +213,6 @@ details.inline summary{font-size:10.5px;color:var(--emerald);margin:0}
       {% endif %}
     </div>
 
-    <!-- Main -->
     <div>
       {% if current %}
       <div class="card">
@@ -233,7 +226,7 @@ details.inline summary{font-size:10.5px;color:var(--emerald);margin:0}
             <tr>
               <td>
                 <div class="wcell">
-                  <div class="wdot" style="background:{{ w.color or '#174078' }}">{{ w.mark or '•' }}</div>
+                  <div class="wdot" style="background:{{ w.color or '#a3742b' }}">{{ w.mark or '•' }}</div>
                   <div><div class="wname">{{ w.name }}</div><div class="hint" style="margin:0">{{ w.hint }}</div></div>
                 </div>
               </td>
@@ -245,7 +238,7 @@ details.inline summary{font-size:10.5px;color:var(--emerald);margin:0}
                   <form method="post"><input type="hidden" name="action" value="toggle_wallet"><input type="hidden" name="id" value="{{ w.id }}"><button class="iconbtn" title="تفعيل/إخفاء" type="submit">{{ '◉' if w.is_active else '○' }}</button></form>
                   <form method="post"><input type="hidden" name="action" value="move_wallet"><input type="hidden" name="id" value="{{ w.id }}"><input type="hidden" name="direction" value="-1"><button class="iconbtn" title="أعلى" type="submit">▲</button></form>
                   <form method="post"><input type="hidden" name="action" value="move_wallet"><input type="hidden" name="id" value="{{ w.id }}"><input type="hidden" name="direction" value="1"><button class="iconbtn" title="أسفل" type="submit">▼</button></form>
-                  <form method="post" onsubmit="return confirm('حذف المحفظة؟')"><input type="hidden" name="action" value="delete_wallet"><input type="hidden" name="id" value="{{ w.id }}"><button class="iconbtn" style="color:#b23b3b" title="حذف" type="submit">✕</button></form>
+                  <form method="post" onsubmit="return confirm('حذف المحفظة؟')"><input type="hidden" name="action" value="delete_wallet"><input type="hidden" name="id" value="{{ w.id }}"><button class="iconbtn" style="color:#a62632" title="حذف" type="submit">✕</button></form>
                   <details class="inline"><summary>تعديل</summary>
                     <div class="editbox">
                       <form method="post">
@@ -301,7 +294,7 @@ details.inline summary{font-size:10.5px;color:var(--emerald);margin:0}
             <div><label>وصف قصير</label><input name="hint" id="f_hint" placeholder="سريعة وآمنة"></div>
           </div>
           <div class="row">
-            <div><label>اللون</label><input name="color" id="f_color" value="#174078" dir="ltr"></div>
+            <div><label>اللون</label><input name="color" id="f_color" value="#a3742b" dir="ltr"></div>
             <div><label>الرمز</label><input name="mark" id="f_mark" placeholder="J"></div>
           </div>
           <div class="row">
