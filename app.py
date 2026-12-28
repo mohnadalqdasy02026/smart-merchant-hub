@@ -196,6 +196,17 @@ def index():
     })
 
 
+@app.route("/test-intent")
+def test_intent():
+    return """<!doctype html><html lang="ar"><head><meta charset="utf-8"><title>?????? ??? ???</title>
+<style>body{font-family:Tahoma,Arial;text-align:center;padding:30px}button{font-size:18px;padding:16px;margin:10px;display:block;width:100%}</style>
+</head><body><h2>?????? ??? ??? ???</h2>
+<button onclick="window.location.href='intent://#Intent;scheme=android-app;package=com.ahd.jaib;end'">1) scheme=android-app</button>
+<button onclick="window.location.href='intent://#Intent;scheme=android-app;package=com.ahd.jaib;S.browser_fallback_url=https%3A%2F%2Fexample.com%23no;end'">2) ?? fallback</button>
+<button onclick="window.location.href='intent://open#Intent;scheme=jaib;package=com.ahd.jaib;end'">3) scheme=jaib</button>
+</body></html>"""
+
+
 @app.route("/health")
 def health():
     return jsonify({"status": "ok", "time": datetime.utcnow().isoformat() + "Z"})
